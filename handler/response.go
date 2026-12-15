@@ -11,5 +11,4 @@ func WriteError(w http.ResponseWriter, msg string, code int) {
 	_ = json.NewEncoder(w).Encode(map[string]string{
 		"error": msg,
 	})
-
 }
