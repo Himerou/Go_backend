@@ -3,7 +3,6 @@ package service
 import (
 	"GO_web/model"
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 	"strings"
@@ -95,7 +94,7 @@ func (s *AuthService) Login(ctx context.Context,
 	}
 	user, err := s.user.GetByUsername(ctx, username)
 	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
+		if errors.Is(err, model.ErrUserNotFound) {
 			return model.User{}, "", model.ErrInvalidCredentials
 		}
 		return model.User{}, "", err

@@ -3,6 +3,7 @@ package service
 import (
 	"GO_web/model"
 	"context"
+	"strings"
 )
 
 type TodoStore interface {
@@ -27,7 +28,7 @@ type CreateTodoService interface {
 }
 
 func (s *TodoService) Create(ctx context.Context, todo model.Todo) (model.Todo, error) {
-	if todo.Title == "" {
+	if strings.TrimSpace(todo.Title) == "" {
 		return model.Todo{}, model.ErrEmptyContent
 	}
 

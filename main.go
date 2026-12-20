@@ -68,5 +68,3 @@ func main() {
 		fmt.Println(err)
 	}
 }
-
-// what can I say
